@@ -344,7 +344,7 @@ void PRDC_RS485HD_STM32::begin(unsigned long baud, byte config)
       break;
   }
   
-  uart_init(&_serial, (uint32_t)baud, databits, parity, stopbits);
+  uart_init(&_serial, (uint32_t)baud, databits, parity, stopbits, true, true, false);
   uart_attach_rx_callback(&_serial, _rx_complete_irq);
   objs.insert(std::make_pair(&_serial.index, this));
 }
